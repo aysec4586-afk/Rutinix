@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Rutinix | Ders ve Yaşam Programı</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="topbar">
+        <a class="brand" href="#hero" aria-label="Rutinix ana sayfa">
+          <span class="brand-mark">R</span>
+          <span>Rutinix</span>
+        </a>
+        <nav class="nav-links" aria-label="Ana menü">
+          <a href="#planner">Program</a>
+          <a href="#takip">Takip</a>
+          <a href="#kaynak">Kaynaklar</a>
+        </nav>
+        <div class="top-actions">
+          <div class="exam-countdown" aria-live="polite">
+            <span id="examDays">--</span>
+            <small>gün kaldı</small>
+          </div>
+          <button class="icon-btn" id="printPlan" type="button" title="Programı PDF olarak dışa aktar">
+            <span aria-hidden="true">↓</span>
+          </button>
+        </div>
+      </header>
+      <aside class="floating-quote" aria-label="Motivasyon sözü">
+        <p id="floatingQuoteText">Başarı, her gün tekrarlanan küçük doğru adımların toplamıdır.</p>
+        <span id="floatingQuoteSource">Rutinix</span>
+      </aside>
+
+      <main>
+        <section class="hero" id="hero">
+          <div class="hero-copy">
+            <p class="eyebrow">Ders, uyku, iş, okul, hobi ve telafi tek planda</p>
+            <h1>Rutinix</h1>
+            <p>
+              Gününün neresinde ne yapacağını saat saat gösteren, kaçırdığın konuları atlamadan yeniden yerleştiren
+              samimi bir çalışma programı.
+            </p>
+            <div class="hero-actions">
+              <a class="primary-btn" href="#planner">Programımı oluştur</a>
+              <button class="secondary-btn" id="demoFill" type="button">Örnek doldur</button>
+            </div>
+          </div>
+
+          <aside class="motivation-panel" aria-label="Motivasyon sözü">
+            <p id="quoteText">Başarı, her gün tekrarlanan küçük doğru adımların toplamıdır.</p>
+            <span id="quoteSource">Rutinix</span>
+          </aside>
+        </section>
+
+        <section class="auth-strip" aria-label="Üyelik">
+          <div>
+            <strong>Üyelik hesabı</strong>
+            <span>Programın, kaçırdığın işler ve kaynak listen aynı yerde saklanır.</span>
+          </div>
+          <form class="signup-form" id="signupForm">
+            <input id="studentName" type="text" placeholder="Adın" autocomplete="given-name" required />
+            <input id="studentEmail" type="email" placeholder="E-posta" autocomplete="email" required />
+            <button type="submit">Üye ol</button>
+          </form>
+        </section>
+
+        <section class="workspace" id="planner">
+          <div class="panel planner-panel">
+            <div class="section-heading">
+              <p class="eyebrow">Akıllı başlangıç</p>
+              <h2>Program bilgilerini gir</h2>
+            </div>
+
+            <form id="plannerForm" class="planner-form">
+              <div class="field-grid">
+                <label>
+                  Sınav türü
+                  <select id="examType">
+                    <option>LGS</option>
+                    <option>YKS</option>
+                    <option>KPSS Ortaöğretim</option>
+                    <option>KPSS Ön Lisans</option>
+                    <option>KPSS Lisans</option>
+                    <option>TUS</option>
+                    <option>DGS</option>
+                    <option>Diğer</option>
+                  </select>
+                </label>
+                <label>
+                  Öğrenim durumu
+                  <select id="educationStatus">
+                    <option value="middle-school">Ortaokul öğrencisiyim</option>
+                    <option value="high-school">Lise öğrencisiyim</option>
+                    <option value="active-school">Okula gidiyorum</option>
+                    <option value="graduate">Mezunum</option>
+                    <option value="open-school">Açık öğretim / açık lise</option>
+                    <option value="university">Üniversite öğrencisiyim</option>
+                    <option value="working">Çalışıyorum</option>
+                  </select>
+                </label>
+                <label>
+                  Kendi seviyen
+                  <select id="studentLevel">
+                    <option value="starter">Temelim zayıf</option>
+                    <option value="middle" selected>Orta seviyedeyim</option>
+                    <option value="good">İyi seviyedeyim</option>
+                    <option value="advanced">İleri seviyedeyim</option>
+                  </select>
+                </label>
+                <label>
+                  Çalışma temposu
+                  <select id="studyPace">
+                    <option value="gentle">Yavaş ve sağlam</option>
+                    <option value="balanced" selected>Dengeli tempo</option>
+                    <option value="intense">Yoğun tempo</option>
+                    <option value="sprint">Çok yoğun kamp temposu</option>
+                  </select>
+                </label>
+                <label>
+                  Sınav tarihi
+                  <input id="examDate" type="date" />
+                </label>
+                <label>
+                  Uyuma saati
+                  <input id="sleepTime" type="time" value="23:30" />
+                </label>
+                <label>
+                  Uyanma saati
+                  <input id="wakeTime" type="time" value="07:00" />
+                </label>
+                <label id="schoolHoursField">
+                  Okul saatleri
+                  <span class="field-with-upload">
+                    <input id="schoolHours" type="text" placeholder="09:00-16:00 okul" />
+                    <button class="mini-upload-btn" type="button" data-file-target="schoolFile">PDF/fotoğraf</button>
+                    <input id="schoolFile" class="hidden-file" type="file" accept=".pdf,image/*" data-status-target="schoolFileStatus" />
+                  </span>
+                  <small id="schoolFileStatus" class="inline-status">Dosya seçilmedi</small>
+                </label>
+                <label id="workHoursField">
+                  <span class="skip-heading">İş / zorunlu meşguliyet saatleri <button class="skip-btn" type="button" data-skip-target="workHours">Atla</button></span>
+                  <span class="field-with-upload">
+                    <input id="workHours" type="text" placeholder="18:00-20:00 iş, staj veya aile sorumluluğu" />
+                    <button class="mini-upload-btn" type="button" data-file-target="workFile">PDF/fotoğraf</button>
+                    <input id="workFile" class="hidden-file" type="file" accept=".pdf,image/*" data-status-target="workFileStatus" />
+                  </span>
+                  <small id="workFileStatus" class="inline-status">Dosya seçilmedi</small>
+                </label>
+                <label>
+                  Ulaşım süresi
+                  <input id="commute" type="number" min="0" max="240" value="30" />
+                </label>
+                <label>
+                  Günlük hedef soru
+                  <input id="questionGoal" type="text" value="Program belirleyecek" readonly />
+                </label>
+                <label>
+                  Plan başlangıcı
+                  <input id="planStartDate" type="date" />
+                </label>
+                <label>
+                  Plan bitişi
+                  <input id="planEndDate" type="date" />
+                </label>
+                <label>
+                  Arka plan rengi
+                  <input id="themeColor" type="color" value="#f4faf8" />
+                </label>
+              </div>
+
+              <section class="prayer-settings" aria-label="Namaz vakitleri">
+                <div class="section-heading compact-heading">
+                  <p class="eyebrow">Korunacak vakitler</p>
+                  <h2>5 vakit namaz</h2>
+                </div>
+                <label class="toggle-row">
+                  <input id="includePrayer" type="checkbox" checked />
+                  Namaz vakitlerini programa sabit olarak ekle
+                </label>
+                <div class="prayer-location">
+                  <label>
+                    Şehir
+                    <input id="prayerCity" type="text" value="Istanbul" />
+                  </label>
+                  <label>
+                    İlçe
+                    <input id="prayerDistrict" type="text" placeholder="Örn: Üsküdar" />
+                  </label>
+                  <label>
+                    Ülke
+                    <input id="prayerCountry" type="text" value="Turkey" />
+                  </label>
+                  <button class="secondary-btn" id="fetchPrayerTimes" type="button">Canlı vakit al</button>
+                </div>
+                <small id="prayerStatus" class="inline-status">
+                  Vakitler Diyanet yöntemiyle canlı alınır; alınamazsa aşağıdaki saatler kullanılabilir.
+                </small>
+                <div class="prayer-grid">
+                  <label>
+                    Sabah
+                    <input id="fajrTime" type="time" />
+                  </label>
+                  <label>
+                    Öğle
+                    <input id="dhuhrTime" type="time" />
+                  </label>
+                  <label>
+                    İkindi
+                    <input id="asrTime" type="time" />
+                  </label>
+                  <label>
+                    Akşam
+                    <input id="maghribTime" type="time" />
+                  </label>
+                  <label>
+                    Yatsı
+                    <input id="ishaTime" type="time" />
+                  </label>
+                </div>
+              </section>
+
+              <label class="wide-field">
+                <span class="skip-heading">Dersler ve kaynaklar <button class="skip-btn" type="button" data-skip-target="resources">Atla</button></span>
+                <textarea id="resources" rows="4" placeholder="Örn: Matematik: 345 TYT Matematik. Türkçe: Paragraf denemeleri. Biyoloji: Palme Biyoloji. Rutinix programa kitap adı + konu + test olarak koyar."></textarea>
+              </label>
+
+              <label class="wide-field">
+                <span class="skip-heading">Dershane / özel ders saatleri <button class="skip-btn" type="button" data-skip-target="courseHours">Atla</button></span>
+                <span class="textarea-with-upload">
+                  <textarea id="courseHours" rows="3" placeholder="Pazartesi dershane 17:00-19:00, cumartesi özel ders 11:00-12:30..."></textarea>
+                  <button class="mini-upload-btn" type="button" data-file-target="courseFile">PDF/fotoğraf ile gir</button>
+                  <input id="courseFile" class="hidden-file" type="file" accept=".pdf,image/*" data-status-target="courseFileStatus" />
+                </span>
+                <small id="courseFileStatus" class="inline-status">Dosya seçilmedi</small>
+              </label>
+
+              <label class="wide-field">
+                <span class="skip-heading">Ödev ve teslim tarihleri <button class="skip-btn" type="button" data-skip-target="homework">Atla</button></span>
+                <textarea id="homework" rows="4" placeholder="Biyoloji ödev: Palme sayfa 40-52, cuma teslim. Matematik: fonksiyonlar test 4-6..."></textarea>
+              </label>
+
+              <label class="wide-field">
+                <span class="skip-heading">Video ders / oynatma listesi <button class="skip-btn" type="button" data-skip-target="videos">Atla</button></span>
+                <textarea id="videos" rows="3" placeholder="YouTube/Udemy oynatma listesi linkini yapıştır. Örn: Fonksiyonlar kampı https://youtube.com/..."></textarea>
+              </label>
+
+              <div class="upload-row">
+                <label class="file-drop">
+                  Ders programı PDF/fotoğraf yükle
+                  <input id="fileInput" type="file" accept=".pdf,image/*" />
+                  <span id="fileName">Dosya seçilmedi</span>
+                  <small id="fileStatus">Elindeki okul, dershane veya özel ders programını tek tek yazmadan ekleyebilirsin.</small>
+                </label>
+                <button class="primary-btn" type="submit">Programı oluştur</button>
+              </div>
+            </form>
+          </div>
+
+          <aside class="panel weekly-check">
+            <div class="section-heading">
+              <p class="eyebrow">Haftalık kontrol</p>
+              <h2>Bu hafta değişiklik var mı?</h2>
+            </div>
+            <p>
+              Misafir, şehir dışı, sınav provası veya ekstra ders gibi değişiklikleri yaz. Rutinix planı molalardan
+              orantılı kısarak yeniden dengeler.
+            </p>
+            <textarea id="weeklyChange" rows="5" placeholder="Örn: Çarşamba şehir dışındayım, cuma 2 saat deneme var."></textarea>
+            <button class="secondary-btn" id="rebalanceBtn" type="button">Planı yeniden düzenle</button>
+
+            <div class="performance-box">
+              <div class="section-heading compact-heading">
+                <p class="eyebrow">Gidişat</p>
+                <h2>Doğru / yanlış takibi</h2>
+              </div>
+              <div class="performance-grid">
+                <label>
+                  Ders
+                  <select id="progressSubject">
+                    <option>Matematik</option>
+                    <option>Türkçe</option>
+                    <option>Fen Bilimleri</option>
+                    <option>Sosyal Bilgiler</option>
+                    <option>Fizik</option>
+                    <option>Kimya</option>
+                    <option>Biyoloji</option>
+                    <option>Edebiyat</option>
+                    <option>Tarih</option>
+                    <option>Coğrafya</option>
+                    <option>İngilizce</option>
+                  </select>
+                </label>
+                <label>
+                  Doğru
+                  <input id="correctCount" type="number" min="0" value="0" />
+                </label>
+                <label>
+                  Yanlış
+                  <input id="wrongCount" type="number" min="0" value="0" />
+                </label>
+              </div>
+              <button class="secondary-btn" id="updateProgressBtn" type="button">Gidişata göre seviyeyi düzenle</button>
+              <small id="progressStatus" class="inline-status">Doğru/yanlış girilince program seviyeyi kendi ayarlar.</small>
+            </div>
+          </aside>
+        </section>
+
+        <section class="dashboard" id="takip">
+          <div class="section-heading">
+            <p class="eyebrow">Saat saat görünüm</p>
+            <h2 id="visiblePlanTitle">Bugünün planı</h2>
+          </div>
+          <div class="day-navigator" aria-label="Plan günü seçimi">
+            <button class="secondary-btn" id="prevDayBtn" type="button">Önceki gün</button>
+            <label>
+              Bakmak istediğin gün
+              <input id="viewDate" type="date" />
+            </label>
+            <button class="secondary-btn" id="nextDayBtn" type="button">Sonraki gün</button>
+          </div>
+          <div class="plan-toolbar">
+            <div class="color-picker" aria-label="Tamamlanan görevi işaretleme rengi">
+              <span>İşaret rengi</span>
+              <button class="swatch active" data-color="#6fcf97" style="--swatch: #6fcf97" type="button"></button>
+              <button class="swatch" data-color="#56ccf2" style="--swatch: #56ccf2" type="button"></button>
+              <button class="swatch" data-color="#f2c94c" style="--swatch: #f2c94c" type="button"></button>
+              <button class="swatch" data-color="#eb5757" style="--swatch: #eb5757" type="button"></button>
+            </div>
+            <button class="secondary-btn" id="missedBtn" type="button">Seçili işi telafiye al</button>
+          </div>
+          <div class="plan-list" id="planList" aria-live="polite"></div>
+        </section>
+
+        <section class="resource-section" id="kaynak">
+          <div class="section-heading">
+            <p class="eyebrow">Kaynak aklı</p>
+            <h2>Kaynak ve yoğunluk önerileri</h2>
+          </div>
+          <div class="resource-grid" id="resourceCards"></div>
+        </section>
+      </main>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
